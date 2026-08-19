@@ -1,0 +1,542 @@
+/* ==========================================================================
+   NEON ABYSS — base.css
+   Design system · reset · typography · core UI (preloader, cursor,
+   grain, vignette, telemetry, topbar, rail)
+   ========================================================================== */
+
+:root {
+    /* ---- environment ---- */
+    --bg: #050505;
+    --bg-2: #0a0a0a;
+    --graphite: #141414;
+    --char: #1c1c1c;
+    --line: rgba(236, 234, 228, 0.12);
+
+    /* ---- ink ---- */
+    --off-white: #eceae4;
+    --dim: rgba(236, 234, 228, 0.5);
+    --faint: rgba(236, 234, 228, 0.28);
+
+    /* ---- the single accent: electric cyan ---- */
+    --accent: #78eaff;
+    --accent-deep: #2ea8c4;
+    --accent-glow: rgba(120, 234, 255, 0.55);
+
+    /* ---- type ---- */
+    --serif: "Cormorant", "Instrument Serif", Georgia, serif;
+    --serif-alt: "Instrument Serif", "Cormorant", Georgia, serif;
+    --grotesk: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+
+    /* ---- rhythm ---- */
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+    --gutter: clamp(1.25rem, 4vw, 4rem);
+
+    /* ---- letter-spacing for technical labels ---- */
+    --track: 0.34em;
+}
+
+/* ----------------------------- reset ----------------------------------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: auto;
+    /* Lenis handles smoothing */
+}
+
+body {
+    background: var(--bg);
+    color: var(--off-white);
+    font-family: var(--grotesk);
+    font-weight: 300;
+    line-height: 1.5;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    cursor: none;
+}
+
+/* When touch / no custom cursor, restore native pointer */
+body.no-cursor {
+    cursor: auto;
+}
+
+img,
+video,
+canvas {
+    display: block;
+    max-width: 100%;
+}
+
+h1,
+h2,
+h3 {
+    font-weight: 300;
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    cursor: none;
+}
+
+::selection {
+    background: var(--accent);
+    color: #000;
+}
+
+/* Thin, dark scrollbar (mostly hidden behind Lenis) */
+::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+}
+
+/* --------------------- shared technical label --------------------------- */
+.eyebrow {
+    font-family: var(--grotesk);
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: var(--track);
+    text-transform: uppercase;
+    color: var(--dim);
+}
+
+/* =========================================================================
+   PRELOADER — black → tiny light → expands, then hands off to hero reveal
+   ========================================================================= */
+#preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: var(--bg);
+    display: grid;
+    place-items: center;
+    transition: opacity 1s var(--ease), visibility 1s var(--ease);
+}
+
+#preloader.is-done {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.pre__light {
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: var(--off-white);
+    box-shadow: 0 0 0 rgba(120, 234, 255, 0);
+    transform: scale(0.4);
+    opacity: 0;
+}
+
+.pre__meta {
+    position: absolute;
+    bottom: clamp(1.5rem, 5vh, 3rem);
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 var(--gutter);
+    font-size: 0.68rem;
+    letter-spacing: var(--track);
+    text-transform: uppercase;
+    color: var(--dim);
+    opacity: 0;
+}
+
+.pre__count {
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+}
+
+/* =========================================================================
+   FILM GRAIN + VIGNETTE
+   ========================================================================= */
+#grain {
+    position: fixed;
+    inset: -150%;
+    z-index: 900;
+    pointer-events: none;
+    opacity: 0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/></svg>");
+    background-size: 180px 180px;
+    mix-blend-mode: overlay;
+    transition: opacity 1.2s var(--ease);
+    will-change: transform;
+    animation: grainShift 0.6s steps(4) infinite;
+}
+
+body.grain-on #grain {
+    opacity: 0.09;
+}
+
+@keyframes grainShift {
+    0% {
+        transform: translate(0, 0);
+    }
+
+    25% {
+        transform: translate(-4%, 3%);
+    }
+
+    50% {
+        transform: translate(3%, -2%);
+    }
+
+    75% {
+        transform: translate(-2%, -4%);
+    }
+
+    100% {
+        transform: translate(2%, 2%);
+    }
+}
+
+#vignette {
+    position: fixed;
+    inset: 0;
+    z-index: 890;
+    pointer-events: none;
+    background:
+        radial-gradient(120% 90% at 50% 42%, transparent 45%, rgba(0, 0, 0, 0.55) 100%),
+        radial-gradient(100% 100% at 50% 120%, rgba(0, 0, 0, 0.6) 0%, transparent 55%);
+}
+
+/* =========================================================================
+   CUSTOM CURSOR — small dot + expanding ring + contextual label
+   ========================================================================= */
+#cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1100;
+    /* above the enter gate + preloader so it's always visible */
+    pointer-events: none;
+    mix-blend-mode: difference;
+    opacity: 0;
+    transition: opacity 0.6s var(--ease);
+}
+
+
+body.cursor-ready #cursor {
+    opacity: 1;
+}
+
+.cursor__dot,
+.cursor__ring {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.cursor__dot {
+    width: 6px;
+    height: 6px;
+    background: var(--off-white);
+}
+
+.cursor__ring {
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(236, 234, 228, 0.6);
+    transition: width 0.4s var(--ease), height 0.4s var(--ease),
+        border-color 0.4s var(--ease), background 0.4s var(--ease);
+}
+
+.cursor__label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: translate(-50%, -50%);
+    font-family: var(--grotesk);
+    font-size: 0.6rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #000;
+    opacity: 0;
+    transition: opacity 0.3s var(--ease);
+    white-space: nowrap;
+}
+
+/* hovering an interactive element */
+body.cursor-hover .cursor__ring {
+    width: 74px;
+    height: 74px;
+    background: var(--off-white);
+    border-color: transparent;
+}
+
+body.cursor-hover .cursor__dot {
+    opacity: 0;
+}
+
+body.cursor-hover .cursor__label {
+    opacity: 1;
+}
+
+/* subtle press feedback */
+body.cursor-down .cursor__ring {
+    transform: translate(-50%, -50%) scale(0.82);
+}
+
+/* =========================================================================
+   PERSISTENT MICRO-UI (topbar, rail, telemetry) — fade in after preload
+   ========================================================================= */
+.ui-fade {
+    opacity: 0;
+    transition: opacity 1.4s var(--ease);
+}
+
+body.ui-on .ui-fade {
+    opacity: 1;
+}
+
+/* ---- topbar ---- */
+#topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 800;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: clamp(1rem, 2.4vw, 1.7rem) var(--gutter);
+    mix-blend-mode: difference;
+}
+
+.topbar__brand {
+    font-family: var(--grotesk);
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+}
+
+.topbar__nav {
+    display: flex;
+    gap: clamp(1.2rem, 3vw, 2.8rem);
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.topbar__nav a {
+    position: relative;
+    font-size: 0.66rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--off-white);
+    padding-bottom: 2px;
+}
+
+.topbar__nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s var(--ease);
+}
+
+.topbar__nav a:hover::after,
+.topbar__nav a.is-active::after {
+    transform: scaleX(1);
+}
+
+.topbar__menu {
+    display: flex;
+    align-items: baseline;
+    gap: 0.7rem;
+    font-size: 0.66rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+}
+
+.topbar__menu-idx {
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---- descent rail (right edge) ---- */
+#rail {
+    position: fixed;
+    right: var(--gutter);
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 780;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.6rem;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+}
+
+.rail__level {
+    font-size: 0.62rem;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    color: var(--off-white);
+    font-variant-numeric: tabular-nums;
+}
+
+.rail__name {
+    font-size: 0.58rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.rail__track {
+    width: 1px;
+    height: 30vh;
+    background: var(--line);
+    position: relative;
+    overflow: hidden;
+}
+
+.rail__fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 0%;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+    box-shadow: 0 0 8px var(--accent-glow);
+}
+
+/* ---- corner telemetry ---- */
+#telemetry {
+    position: fixed;
+    inset: 0;
+    z-index: 770;
+    pointer-events: none;
+}
+
+.tel {
+    position: absolute;
+    font-size: 0.6rem;
+    letter-spacing: 0.24em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: var(--faint);
+}
+
+.tel em {
+    color: var(--dim);
+    font-style: normal;
+    font-variant-numeric: tabular-nums;
+}
+
+.tel--tl {
+    top: 50%;
+    left: var(--gutter);
+    transform: translateY(-50%);
+}
+
+.tel--tr {
+    display: none;
+}
+
+/* handled by topbar area; kept for balance on wide */
+.tel--bl {
+    bottom: clamp(1.2rem, 4vh, 2.2rem);
+    left: var(--gutter);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.tel--br {
+    bottom: clamp(1.2rem, 4vh, 2.2rem);
+    right: var(--gutter);
+    color: var(--dim);
+    font-variant-numeric: tabular-nums;
+}
+
+.tel__pulse {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent-glow);
+    animation: pulse 2s var(--ease-io) infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 0.3;
+        transform: scale(0.7);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* =========================================================================
+   GENERIC REVEAL PRIMITIVES (used by ScrollTrigger)
+   ========================================================================= */
+[data-reveal] {
+    opacity: 0;
+    transform: translateY(28px);
+    will-change: transform, opacity;
+}
+
+.char {
+    display: inline-block;
+    will-change: transform, opacity;
+}
+
+/* Body hidden until JS boots to avoid FOUC flashes of unstyled reveals */
+body.is-loading {
+    overflow: hidden;
+}
+
+/* Accessibility: honor reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    #grain {
+        animation: none;
+    }
+
+    .tel__pulse {
+        animation: none;
+    }
+
+    [data-reveal] {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}

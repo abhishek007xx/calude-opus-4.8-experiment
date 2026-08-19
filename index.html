@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#050505" />
+    <title>NEON ABYSS — A Digital Journey Into the Unknown</title>
+    <meta name="description"
+        content="NEON ABYSS — an immersive digital experience exploring humanity, technology, darkness, space and the unknown." />
+
+    <!-- Fonts: editorial serif + technical grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@300;400;500&display=swap"
+        rel="stylesheet" />
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="./src/styles/base.css" />
+    <link rel="stylesheet" href="./src/styles/hero.css" />
+    <link rel="stylesheet" href="./src/styles/sections.css" />
+    <link rel="stylesheet" href="./src/styles/enhance.css" />
+    <link rel="stylesheet" href="./src/styles/responsive.css" />
+
+
+    <!-- Module resolution for CDN libraries (no build step required) -->
+    <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+      "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js",
+      "gsap/ScrollTrigger": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/ScrollTrigger.js",
+      "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.mjs"
+    }
+  }
+  </script>
+</head>
+
+<body class="is-loading">
+
+    <!-- ============ ENTER GATE (unlocks audio + begins the descent) ============ -->
+    <div id="enter-gate">
+        <div class="gate__inner">
+            <span class="gate__eyebrow" data-decode>UNKNOWN&nbsp;SIGNAL&nbsp;/&nbsp;07.43</span>
+            <span class="gate__title">NEON&nbsp;ABYSS</span>
+            <button class="gate__enter" data-enter data-cursor="ENTER" data-magnetic="0.4" aria-label="Enter">
+                <span>ENTER</span>
+                <span>SOUND&nbsp;ON&nbsp;·&nbsp;HEADPHONES&nbsp;ADVISED</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ============ PRELOADER ============ -->
+
+    <div id="preloader" aria-hidden="true">
+        <div class="pre__light"></div>
+        <div class="pre__meta">
+            <span class="pre__label" data-pre-text>INITIALIZING TRANSMISSION</span>
+            <span class="pre__count"><span data-pre-count>000</span></span>
+        </div>
+    </div>
+
+    <!-- ============ FILM GRAIN + VIGNETTE ============ -->
+    <div id="grain" aria-hidden="true"></div>
+    <div id="vignette" aria-hidden="true"></div>
+
+    <!-- ============ CUSTOM CURSOR ============ -->
+    <div id="cursor" aria-hidden="true">
+        <span class="cursor__dot"></span>
+        <span class="cursor__ring"></span>
+        <span class="cursor__label"></span>
+    </div>
+
+    <!-- ============ PERSISTENT MICRO-UI ============ -->
+    <nav id="topbar" class="ui-fade">
+        <a href="#hero" class="topbar__brand" data-cursor="ENTER">NEON&nbsp;ABYSS</a>
+        <ul class="topbar__nav">
+            <li><a href="#signal" data-cursor="OPEN">EXPERIENCE</a></li>
+            <li><a href="#archive" data-cursor="OPEN">ARCHIVE</a></li>
+            <li><a href="#signal" data-cursor="OPEN">SIGNAL</a></li>
+            <li><a href="#editorial" data-cursor="OPEN">ABOUT</a></li>
+        </ul>
+        <button class="topbar__menu" data-cursor="OPEN" aria-label="Menu">
+            <span>MENU</span>
+            <span class="topbar__menu-idx">01 / 05</span>
+        </button>
+    </nav>
+
+    <!-- descent progress rail -->
+    <aside id="rail" class="ui-fade" aria-hidden="true">
+        <span class="rail__level" data-level>LEVEL 01</span>
+        <span class="rail__name" data-level-name>DISCOVERY</span>
+        <span class="rail__track"><span class="rail__fill" data-rail-fill></span></span>
+    </aside>
+
+    <!-- corner telemetry -->
+    <div id="telemetry" class="ui-fade" aria-hidden="true">
+        <span class="tel tel--tl">LAT 00.000<br />LON 00.000</span>
+        <span class="tel tel--tr">SYSTEM 07<br /><em>ACTIVE</em></span>
+        <span class="tel tel--bl"><em data-clock>00:00:00</em>&nbsp;&nbsp;·&nbsp;&nbsp;TRANSMISSION ACTIVE<span
+                class="tel__pulse"></span></span>
+        <span class="tel tel--br">2026 / <span data-scroll-pct>000</span></span>
+
+    </div>
+
+    <main id="scroll-content">
+
+        <!-- ==================================================== -->
+        <!-- SECTION 01 — HERO -->
+        <!-- ==================================================== -->
+        <section id="hero" class="section hero" data-level="01" data-level-name="DISCOVERY">
+            <div class="hero__stage">
+                <!-- live generative "abyss portal" shader (falls back to image) -->
+                <canvas class="hero__canvas" data-abyss></canvas>
+                <!-- deep environment image, revealed slowly (fallback / no-WebGL) -->
+                <div class="hero__env" data-img="hero"></div>
+                <div class="hero__glow"></div>
+            </div>
+
+
+            <!-- layered editorial title -->
+            <div class="hero__title">
+                <h1 class="hero__word hero__word--back" data-split>NEON</h1>
+                <h1 class="hero__word hero__word--front" data-split>ABYSS</h1>
+            </div>
+
+            <!-- edge micro-labels -->
+            <div class="hero__marks">
+                <span class="mark mark--a">01<br /><em>UNKNOWN&nbsp;SIGNAL</em></span>
+                <span class="mark mark--b">FREQ 07.43<br /><em>SYSTEM&nbsp;ACTIVE</em></span>
+                <span class="mark mark--c">DEPTH<br /><em>∞</em></span>
+            </div>
+
+            <!-- scroll indicator -->
+            <a href="#descent" class="hero__scroll" data-cursor="DESCEND">
+                <span>SCROLL&nbsp;TO&nbsp;DESCEND</span>
+                <span class="hero__line"><span class="hero__line-fill"></span></span>
+            </a>
+        </section>
+
+        <!-- ==================================================== -->
+        <!-- SECTION 02 — THE DESCENT -->
+        <!-- ==================================================== -->
+        <section id="descent" class="section descent" data-level="02" data-level-name="DESCENT">
+            <div class="descent__bg" data-img="descent" data-parallax="0.25"></div>
+            <div class="descent__scrim"></div>
+            <div class="descent__content">
+                <p class="eyebrow" data-reveal>02 — THE&nbsp;DESCENT</p>
+                <h2 class="descent__head">
+                    <span data-reveal>THE&nbsp;DEEPER</span>
+                    <span data-reveal>YOU&nbsp;GO</span>
+                </h2>
+                <p class="descent__note" data-reveal>
+                    Every layer removes a certainty. Light thins. Scale distorts.
+                    What felt like ground becomes only another threshold downward.
+                </p>
+            </div>
+        </section>
+
+        <!-- ==================================================== -->
+        <!-- SECTION 03 — THE SIGNAL -->
+        <!-- ==================================================== -->
+        <section id="signal" class="section signal" data-level="03" data-level-name="SIGNAL">
+            <canvas class="signal__canvas" data-signal></canvas>
+            <div class="signal__core"></div>
+            <div class="signal__labels">
+                <span class="slab slab--1" data-reveal>SIGNAL&nbsp;DETECTED</span>
+                <span class="slab slab--2" data-reveal>ORIGIN&nbsp;UNKNOWN</span>
+                <span class="slab slab--3" data-reveal>FREQUENCY&nbsp;07.43</span>
+                <span class="slab slab--4" data-reveal>STATUS:&nbsp;<em>UNSTABLE</em></span>
+            </div>
+            <h2 class="signal__ghost" data-reveal>SIGNAL</h2>
+        </section>
+
+        <!-- ==================================================== -->
+        <!-- SECTION 04 — HUMAN / MACHINE -->
+        <!-- ==================================================== -->
+        <section id="human" class="section human" data-level="04" data-level-name="HUMAN">
+            <figure class="human__figure" data-cursor="VIEW">
+                <div class="human__img" data-img="human"></div>
+                <figcaption class="human__cap">FIG.04 — PORTRAIT OF THE THRESHOLD</figcaption>
+            </figure>
+            <div class="human__type">
+                <h2 class="human__head">
+                    <span data-reveal>WHERE</span>
+                    <span data-reveal>DOES&nbsp;THE</span>
+                    <span class="human__giant" data-split>HUMAN</span>
+                    <span data-reveal>END?</span>
+                </h2>
+                <p class="human__note" data-reveal>
+                    Skin against circuitry. Breath against current. The border was never
+                    a line — only a fade we agreed not to measure.
+                </p>
+            </div>
+        </section>
+
+        <!-- ==================================================== -->
+        <!-- SECTION 05 — THE MACHINE -->
+        <!-- ==================================================== -->
+        <section id="machine" class="section machine" data-level="05" data-level-name="MACHINE">
+            <div class="machine__stage" data-cursor="DISCOVER">
+                <canvas data-chrome></canvas>
+            </div>
+            <div class="machine__type">
+                <p class="eyebrow" data-reveal>MACHINE&nbsp;/&nbsp;01</p>
+                <h2 class="machine__head">
+                    <span data-reveal>FORM</span>
+                    <span data-reveal>WITHOUT</span>
+                    <span data-reveal>PURPOSE</span>
+                </h2>
+            </div>
+            <span class="machine__idx" data-reveal>OBJECT&nbsp;NO.&nbsp;∅1 — ALLOY&nbsp;UNKNOWN</span>
+        </section>
+
+        <!-- ==================================================== -->
+        <!-- SECTION 06 — CINEMATIC VIDEO -->
+        <!-- ==================================================== -->
+        <section id="film" class="section film" data-level="05" data-level-name="MACHINE">
+            <div class="film__frame">
+                <video class="film__video" data-video="film" autoplay muted loop playsinline preload="none"></video>
+                <div class="film__scrim"></div>
+            </div>
+            <div class="film__overlay">
+                <span class="film__tag" data-reveal>ARCHIVE&nbsp;/&nbsp;04</span>
+                <h2 class="film__head">
+                    <span data-reveal>THE&nbsp;CITY</span>
+                    <span data-reveal>AFTER&nbsp;HUMANITY</span>
+                </h2>
+            </div>
+        </section>
+
+        <!-- ==================================================== -->
+        <!-- SECTION 07 — EDITORIAL STORY -->
+        <!-- ==================================================== -->
+        <section id="editorial" class="section editorial" data-level="05" data-level-name="MACHINE">
+            <div class="edit__grid">
+                <span class="edit__chapter" data-reveal>CHAPTER&nbsp;04</span>
+                <h2 class="edit__head">
+                    <span data-reveal>WE&nbsp;BUILT&nbsp;A&nbsp;LIGHT</span>
+                    <span class="edit__out" data-reveal>SO&nbsp;VAST</span>
+                    <span data-reveal>IT&nbsp;CAST&nbsp;A&nbsp;DARKNESS</span>
+                    <span class="edit__out edit__out--r" data-reveal>OF&nbsp;ITS&nbsp;OWN.</span>
+                </h2>
+                <p class="edit__body" data-reveal>
+                    The archive does not record what happened. It records what was left
+                    behind — the geometry of absence, the temperature of rooms no longer
+                    entered, the hum of machines still waiting for an instruction.
+                </p>
+                <figure class="edit__fig edit__fig--1" data-cursor="VIEW">
+                    <div class="edit__img" data-img="edit1"></div>
+                </figure>
+                <figure class="edit__fig edit__fig--2" data-cursor="VIEW">
+                    <div class="edit__img" data-img="edit2"></div>
+                </figure>
+                <p class="edit__aside" data-reveal>
+                    FIELD NOTE — Observation continues without an observer. The structure
+                    remembers us better than we remember ourselves.
+                </p>
+            </div>
+        </section>
+
+        <!-- ==================================================== -->
+        <!-- SECTION 08 — MOTION GALLERY (horizontal) -->
+        <!-- ==================================================== -->
+        <section id="gallery" class="section gallery" data-level="05" data-level-name="MACHINE">
+            <div class="gallery__pin">
+                <div class="gallery__track" data-gallery-track>
+                    <header class="gallery__intro">
+                        <span class="eyebrow">EXHIBITION</span>
+                        <h2>FRAGMENTS<br />OF&nbsp;A&nbsp;SIGNAL</h2>
+                        <span class="gallery__hint">DRAG&nbsp;/&nbsp;SCROLL&nbsp;→</span>
+                    </header>
+
+                    <figure class="gitem" data-cursor="OPEN">
+                        <div class="gitem__media" data-img="g1"></div>
+                        <figcaption><span>SIGNAL_01</span><em>looping / 00:04</em></figcaption>
+                    </figure>
+                    <figure class="gitem gitem--tall" data-cursor="OPEN">
+                        <div class="gitem__media" data-img="g2"></div>
+                        <figcaption><span>VOID_02</span><em>looping / 00:06</em></figcaption>
+                    </figure>
+                    <figure class="gitem" data-cursor="OPEN">
+                        <div class="gitem__media" data-img="g3"></div>
+                        <figcaption><span>FORM_03</span><em>looping / 00:03</em></figcaption>
+                    </figure>
+                    <figure class="gitem gitem--wide" data-cursor="OPEN">
+                        <div class="gitem__media" data-video="g4"></div>
+                        <figcaption><span>MEMORY_04</span><em>looping / 00:08</em></figcaption>
+                    </figure>
+                    <figure class="gitem" data-cursor="OPEN">
+                        <div class="gitem__media" data-img="g5"></div>
+                        <figcaption><span>DEPTH_05</span><em>looping / 00:05</em></figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================== -->
+        <!-- SECTION 09 — THE ABYSS -->
+        <!-- ==================================================== -->
+        <section id="abyss" class="section abyss" data-level="06" data-level-name="ABYSS">
+            <div class="abyss__emerge" data-img="abyss"></div>
+            <div class="abyss__veil"></div>
+            <h2 class="abyss__head">
+                <span data-reveal>THERE&nbsp;IS</span>
+                <span data-reveal>NOTHING</span>
+                <span data-reveal>BEYOND</span>
+                <span class="abyss__last" data-reveal>THE&nbsp;DARKNESS.</span>
+            </h2>
+            <p class="abyss__whisper" data-reveal>…and yet something is looking back.</p>
+        </section>
+
+        <!-- ==================================================== -->
+        <!-- SECTION 10 — ARCHIVE -->
+        <!-- ==================================================== -->
+        <section id="archive" class="section archive" data-level="06" data-level-name="ABYSS">
+            <div class="archive__preview" data-archive-preview>
+                <div class="archive__preview-img" data-arch-img></div>
+            </div>
+            <header class="archive__head">
+                <span class="eyebrow" data-reveal>INDEX&nbsp;/&nbsp;COMPLETE&nbsp;COLLECTION</span>
+                <h2 data-reveal>THE&nbsp;ARCHIVE</h2>
+            </header>
+            <ul class="archive__list">
+                <li class="arow" data-arch="human" data-cursor="VIEW">
+                    <span class="arow__no">01</span><span class="arow__name">HUMAN</span>
+                    <span class="arow__meta">PORTRAIT / THRESHOLD</span>
+                </li>
+                <li class="arow" data-arch="machine" data-cursor="VIEW">
+                    <span class="arow__no">02</span><span class="arow__name">MACHINE</span>
+                    <span class="arow__meta">ALLOY / UNKNOWN</span>
+                </li>
+                <li class="arow" data-arch="signal" data-cursor="VIEW">
+                    <span class="arow__no">03</span><span class="arow__name">SIGNAL</span>
+                    <span class="arow__meta">FREQUENCY / 07.43</span>
+                </li>
+                <li class="arow" data-arch="void" data-cursor="VIEW">
+                    <span class="arow__no">04</span><span class="arow__name">VOID</span>
+                    <span class="arow__meta">DEPTH / ∞</span>
+                </li>
+                <li class="arow" data-arch="unknown" data-cursor="VIEW">
+                    <span class="arow__no">05</span><span class="arow__name">UNKNOWN</span>
+                    <span class="arow__meta">ORIGIN / NULL</span>
+                </li>
+            </ul>
+        </section>
+
+        <!-- ==================================================== -->
+        <!-- FINAL SECTION -->
+        <!-- ==================================================== -->
+        <footer id="end" class="section end" data-level="06" data-level-name="ABYSS">
+            <p class="end__line" data-reveal>THE&nbsp;JOURNEY&nbsp;ENDS</p>
+            <p class="end__line" data-reveal>WHERE&nbsp;THE&nbsp;UNKNOWN&nbsp;BEGINS.</p>
+            <div class="end__mark" data-reveal>
+                <span class="end__brand">NEON&nbsp;ABYSS</span>
+                <span class="end__rule"></span>
+                <span class="end__year">2026</span>
+            </div>
+            <div class="end__foot">
+                <span>TRANSMISSION&nbsp;TERMINATED</span>
+                <a href="#hero" data-cursor="ENTER">RETURN&nbsp;TO&nbsp;SURFACE&nbsp;↑</a>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- App -->
+    <script type="module" src="./src/main.js"></script>
+
+    <!-- Fallback for browsers without import maps -->
+    <script>
+        if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) {
+            document.body.classList.remove('is-loading');
+            document.getElementById('preloader')?.remove();
+            document.getElementById('enter-gate')?.remove();
+            document.body.classList.add('ui-on', 'grain-on');
+            // reveal static hero content that JS would normally animate in
+            document.querySelectorAll('.hero__env, .hero__glow, .hero__scroll, .hero .mark, [data-reveal]')
+                .forEach(function (el) { el.style.opacity = '1'; el.style.transform = 'none'; });
+            console.warn('This browser lacks import map support; enhanced motion disabled.');
+        }
+
+    </script>
+</body>
+
+</html>

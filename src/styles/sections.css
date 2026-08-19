@@ -1,0 +1,819 @@
+/* ==========================================================================
+   NEON ABYSS — sections.css
+   Sections 02–10 + final. Each intentionally art-directed.
+   ========================================================================== */
+
+/* shared image-layer helper (background-image set from JS data map) */
+[data-img] {
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+/* =========================================================================
+   SECTION 02 — THE DESCENT
+   ========================================================================= */
+.descent {
+    min-height: 150svh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 55%, var(--bg) 100%);
+}
+
+.descent__bg {
+    position: absolute;
+    inset: -10% 0 -10% 0;
+    filter: grayscale(0.5) brightness(0.55) contrast(1.2);
+    opacity: 0.55;
+    will-change: transform;
+}
+
+.descent__scrim {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(90deg, var(--bg) 0%, transparent 45%),
+        linear-gradient(0deg, var(--bg) 2%, transparent 40%);
+}
+
+.descent__content {
+    position: relative;
+    z-index: 2;
+    padding: 0 var(--gutter);
+    max-width: 64rem;
+}
+
+.descent__head {
+    font-family: var(--serif);
+    font-size: clamp(3.5rem, 13vw, 13rem);
+    line-height: 0.88;
+    margin: 1.4rem 0 2rem;
+}
+
+.descent__head span {
+    display: block;
+}
+
+.descent__head span:last-child {
+    padding-left: 1.4em;
+    color: var(--dim);
+}
+
+.descent__note {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(1.1rem, 2.4vw, 1.9rem);
+    line-height: 1.5;
+    max-width: 30ch;
+    color: var(--dim);
+}
+
+/* =========================================================================
+   SECTION 03 — THE SIGNAL
+   ========================================================================= */
+.signal {
+    height: 130svh;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(120% 80% at 50% 50%, var(--bg-2), var(--bg) 70%);
+    overflow: hidden;
+}
+
+.signal__canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.signal__core {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: clamp(180px, 26vw, 420px);
+    height: clamp(180px, 26vw, 420px);
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(120, 234, 255, 0.14), transparent 68%);
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* giant faint ghost word behind the object */
+.signal__ghost {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--serif);
+    font-size: clamp(6rem, 30vw, 26rem);
+    color: rgba(236, 234, 228, 0.035);
+    z-index: 1;
+    letter-spacing: 0.05em;
+    pointer-events: none;
+}
+
+.signal__labels {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.slab {
+    position: absolute;
+    font-family: var(--grotesk);
+    font-size: 0.64rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--dim);
+}
+
+.slab em {
+    font-style: normal;
+    color: var(--accent);
+}
+
+.slab--1 {
+    top: 26%;
+    left: 12%;
+}
+
+.slab--2 {
+    top: 34%;
+    right: 14%;
+}
+
+.slab--3 {
+    bottom: 32%;
+    left: 16%;
+}
+
+.slab--4 {
+    bottom: 26%;
+    right: 12%;
+}
+
+/* =========================================================================
+   SECTION 04 — HUMAN / MACHINE
+   ========================================================================= */
+.human {
+    min-height: 140svh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 2rem;
+    padding: 12vh var(--gutter);
+    background: var(--bg);
+    overflow: hidden;
+}
+
+.human__figure {
+    position: relative;
+    grid-column: 1;
+    height: 78vh;
+    margin-left: -8%;
+    clip-path: inset(0 0 0 0);
+    overflow: hidden;
+}
+
+.human__img {
+    position: absolute;
+    inset: 0;
+    filter: grayscale(1) contrast(1.3) brightness(0.82);
+    transform: scale(1.15);
+    will-change: transform;
+}
+
+.human__cap {
+    position: absolute;
+    bottom: 1.2rem;
+    left: 1.2rem;
+    font-family: var(--grotesk);
+    font-size: 0.6rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--dim);
+    mix-blend-mode: difference;
+}
+
+.human__type {
+    grid-column: 2;
+    position: relative;
+    z-index: 3;
+}
+
+.human__head {
+    font-family: var(--serif);
+    font-size: clamp(2.6rem, 7vw, 7rem);
+    line-height: 0.92;
+}
+
+.human__head span {
+    display: block;
+}
+
+.human__giant {
+    font-size: clamp(4.5rem, 20vw, 22rem);
+    line-height: 0.8;
+    letter-spacing: -0.04em;
+    margin: 0.05em 0;
+    /* pull it left so it breaks out of the column into the image */
+    margin-left: -0.5em;
+    color: var(--off-white);
+}
+
+.human__giant .char {
+    transform: translateY(110%);
+    opacity: 0;
+}
+
+.human__note {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(1rem, 1.8vw, 1.4rem);
+    color: var(--dim);
+    max-width: 34ch;
+    margin-top: 1.6rem;
+}
+
+/* =========================================================================
+   SECTION 05 — THE MACHINE
+   ========================================================================= */
+.machine {
+    height: 150svh;
+    background: #030303;
+    overflow: hidden;
+}
+
+.machine__stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    width: 100%;
+}
+
+.machine__stage canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.machine__type {
+    position: absolute;
+    left: var(--gutter);
+    bottom: 12vh;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.machine__head {
+    font-family: var(--serif);
+    font-size: clamp(2.5rem, 8vw, 8.5rem);
+    line-height: 0.9;
+}
+
+.machine__head span {
+    display: block;
+}
+
+.machine__head span:nth-child(2) {
+    padding-left: 1.5em;
+    color: var(--dim);
+}
+
+.machine__head span:nth-child(3) {
+    padding-left: 0.4em;
+}
+
+.machine__idx {
+    position: absolute;
+    top: 16vh;
+    right: var(--gutter);
+    z-index: 3;
+    font-family: var(--grotesk);
+    font-size: 0.62rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--dim);
+}
+
+/* =========================================================================
+   SECTION 06 — CINEMATIC VIDEO
+   ========================================================================= */
+.film {
+    height: 130svh;
+    background: var(--bg);
+    overflow: hidden;
+}
+
+.film__frame {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+}
+
+.film__video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.7) contrast(1.1) saturate(0.9);
+    transform: scale(1.08);
+    will-change: transform;
+}
+
+.film__scrim {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(0deg, var(--bg) 1%, transparent 30%),
+        linear-gradient(180deg, rgba(5, 5, 5, 0.6) 0%, transparent 30%);
+}
+
+.film__overlay {
+    position: absolute;
+    left: var(--gutter);
+    bottom: 14vh;
+    z-index: 3;
+}
+
+.film__tag {
+    display: block;
+    font-family: var(--grotesk);
+    font-size: 0.66rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+}
+
+.film__head {
+    font-family: var(--serif);
+    font-size: clamp(2.4rem, 7.5vw, 8rem);
+    line-height: 0.9;
+}
+
+.film__head span {
+    display: block;
+}
+
+.film__head span:last-child {
+    padding-left: 1.2em;
+    color: var(--dim);
+}
+
+/* =========================================================================
+   SECTION 07 — EDITORIAL STORY (asymmetric magazine grid)
+   ========================================================================= */
+.editorial {
+    background: var(--bg);
+    padding: 18vh var(--gutter);
+    overflow: hidden;
+}
+
+.edit__grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-auto-rows: auto;
+    column-gap: 2rem;
+    row-gap: clamp(3rem, 8vh, 8rem);
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+.edit__chapter {
+    grid-column: 1 / 3;
+    align-self: start;
+    font-family: var(--grotesk);
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--line);
+}
+
+.edit__head {
+    grid-column: 3 / 12;
+    font-family: var(--serif);
+    font-size: clamp(2.4rem, 6.6vw, 7rem);
+    line-height: 0.98;
+}
+
+.edit__head span {
+    display: block;
+}
+
+/* words that break beyond the grid for editorial tension */
+.edit__out {
+    margin-left: -0.15em;
+}
+
+.edit__out--r {
+    text-align: right;
+    color: var(--dim);
+}
+
+.edit__body {
+    grid-column: 8 / 12;
+    font-family: var(--grotesk);
+    font-size: 0.98rem;
+    line-height: 1.85;
+    color: var(--dim);
+}
+
+.edit__fig {
+    position: relative;
+    overflow: hidden;
+}
+
+.edit__fig--1 {
+    grid-column: 2 / 7;
+    aspect-ratio: 4 / 5;
+}
+
+.edit__fig--2 {
+    grid-column: 8 / 13;
+    aspect-ratio: 16 / 10;
+    align-self: center;
+    /* nudge out of grid */
+    margin-right: -6%;
+}
+
+.edit__img {
+    position: absolute;
+    inset: 0;
+    filter: grayscale(0.85) contrast(1.2) brightness(0.85);
+    transform: scale(1.12);
+    will-change: transform;
+}
+
+.edit__aside {
+    grid-column: 2 / 6;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(1rem, 1.6vw, 1.3rem);
+    line-height: 1.6;
+    color: var(--dim);
+}
+
+/* =========================================================================
+   SECTION 08 — MOTION GALLERY (horizontal scroll)
+   ========================================================================= */
+.gallery {
+    background: var(--bg-2);
+    overflow: hidden;
+}
+
+.gallery__pin {
+    height: 100svh;
+    display: flex;
+    align-items: center;
+}
+
+.gallery__track {
+    display: flex;
+    align-items: center;
+    gap: clamp(2rem, 5vw, 6rem);
+    padding: 0 var(--gutter);
+    will-change: transform;
+}
+
+.gallery__intro {
+    flex: 0 0 auto;
+    width: min(40vw, 30rem);
+    padding-right: 2vw;
+}
+
+.gallery__intro h2 {
+    font-family: var(--serif);
+    font-size: clamp(2.6rem, 6vw, 6rem);
+    line-height: 0.9;
+    margin: 1rem 0 2rem;
+}
+
+.gallery__hint {
+    font-family: var(--grotesk);
+    font-size: 0.64rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.gitem {
+    flex: 0 0 auto;
+    width: clamp(240px, 26vw, 400px);
+    position: relative;
+}
+
+.gitem__media {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    filter: grayscale(0.4) contrast(1.15) brightness(0.9);
+    background-color: var(--graphite);
+}
+
+.gitem--tall .gitem__media {
+    aspect-ratio: 3 / 5;
+    transform: translateY(-6%);
+}
+
+.gitem--wide {
+    width: clamp(340px, 40vw, 620px);
+}
+
+.gitem--wide .gitem__media {
+    aspect-ratio: 16 / 10;
+}
+
+.gitem figcaption {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-top: 0.9rem;
+    font-family: var(--grotesk);
+    font-size: 0.62rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--dim);
+}
+
+.gitem figcaption span {
+    color: var(--off-white);
+}
+
+.gitem figcaption em {
+    font-style: normal;
+    color: var(--faint);
+}
+
+/* video inside gallery item */
+.gitem__media video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* =========================================================================
+   SECTION 09 — THE ABYSS (emotional climax)
+   ========================================================================= */
+.abyss {
+    height: 220svh;
+    background: #020202;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+}
+
+.abyss__emerge {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: clamp(340px, 60vw, 1100px);
+    height: clamp(340px, 60vw, 1100px);
+    transform: translate(-50%, -50%) scale(0.7);
+    border-radius: 50%;
+    filter: grayscale(0.6) contrast(1.3) brightness(0.5);
+    opacity: 0;
+    z-index: 1;
+    -webkit-mask-image: radial-gradient(circle, #000 40%, transparent 70%);
+    mask-image: radial-gradient(circle, #000 40%, transparent 70%);
+    will-change: transform, opacity;
+}
+
+.abyss__veil {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 50%, transparent 30%, #020202 72%);
+    z-index: 2;
+    pointer-events: none;
+}
+
+.abyss__head {
+    position: sticky;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    text-align: center;
+    font-family: var(--serif);
+    font-size: clamp(3rem, 12vw, 13rem);
+    line-height: 0.86;
+}
+
+.abyss__head span {
+    display: block;
+}
+
+.abyss__last {
+    color: var(--accent);
+}
+
+.abyss__whisper {
+    position: absolute;
+    bottom: 12vh;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(1rem, 2vw, 1.6rem);
+    color: var(--dim);
+    text-align: center;
+}
+
+/* =========================================================================
+   SECTION 10 — ARCHIVE (hover-reveal museum index)
+   ========================================================================= */
+.archive {
+    position: relative;
+    min-height: 100svh;
+    padding: 16vh var(--gutter) 12vh;
+    background: var(--bg);
+    overflow: hidden;
+}
+
+.archive__preview {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 42vw;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.6s var(--ease);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 40%);
+    mask-image: linear-gradient(90deg, transparent, #000 40%);
+}
+
+.archive.has-preview .archive__preview {
+    opacity: 1;
+}
+
+.archive__preview-img {
+    position: absolute;
+    inset: 0;
+    background-position: center;
+    background-size: cover;
+    filter: grayscale(0.5) contrast(1.2) brightness(0.7);
+    transform: scale(1.06);
+    transition: opacity 0.5s var(--ease);
+}
+
+.archive__head {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 6vh;
+}
+
+.archive__head h2 {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 10vw, 10rem);
+    line-height: 0.9;
+    margin-top: 0.6rem;
+}
+
+.archive__list {
+    position: relative;
+    z-index: 2;
+}
+
+.arow {
+    display: grid;
+    grid-template-columns: 4rem 1fr auto;
+    align-items: baseline;
+    gap: 1.5rem;
+    padding: clamp(1.1rem, 3vh, 2.2rem) 0;
+    border-top: 1px solid var(--line);
+    transition: padding-left 0.5s var(--ease), color 0.5s var(--ease);
+    color: var(--off-white);
+}
+
+.arow:last-child {
+    border-bottom: 1px solid var(--line);
+}
+
+.arow__no {
+    font-family: var(--grotesk);
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    color: var(--dim);
+    font-variant-numeric: tabular-nums;
+}
+
+.arow__name {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 6vw, 5.5rem);
+    line-height: 1;
+    transition: transform 0.5s var(--ease);
+}
+
+.arow__meta {
+    font-family: var(--grotesk);
+    font-size: 0.62rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--faint);
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+}
+
+.arow.is-active {
+    padding-left: 2.5vw;
+    color: var(--accent);
+}
+
+.arow.is-active .arow__meta {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.arow.is-active .arow__no {
+    color: var(--accent);
+}
+
+/* =========================================================================
+   FINAL SECTION
+   ========================================================================= */
+.end {
+    min-height: 100svh;
+    background: #000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    text-align: center;
+    padding: 12vh var(--gutter);
+}
+
+.end__line {
+    font-family: var(--serif);
+    font-size: clamp(1.6rem, 4.5vw, 4rem);
+    line-height: 1.1;
+    color: var(--dim);
+}
+
+.end__line:last-of-type {
+    color: var(--off-white);
+}
+
+.end__mark {
+    margin-top: clamp(4rem, 14vh, 12rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.4rem;
+}
+
+.end__brand {
+    font-family: var(--grotesk);
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    text-indent: 0.5em;
+}
+
+.end__rule {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+}
+
+.end__year {
+    font-family: var(--grotesk);
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--dim);
+}
+
+.end__foot {
+    position: absolute;
+    bottom: clamp(1.5rem, 5vh, 3rem);
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 var(--gutter);
+    font-family: var(--grotesk);
+    font-size: 0.6rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--faint);
+}
+
+.end__foot a {
+    color: var(--dim);
+}
+
+.end__foot a:hover {
+    color: var(--accent);
+}

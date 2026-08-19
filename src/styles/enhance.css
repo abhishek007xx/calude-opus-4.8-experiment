@@ -1,0 +1,232 @@
+/* ==========================================================================
+   NEON ABYSS — enhance.css
+   Styling for the award-tier upgrades: live shader hero canvas, ambient
+   audio toggle (animated equalizer), decode labels, magnetic targets.
+   ========================================================================== */
+
+/* ---- live shader hero canvas: sits behind the title, above the fallback img ---- */
+.hero__canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: block;
+    opacity: 0;
+    transition: opacity 1.4s var(--ease);
+}
+
+body.shader-on .hero__canvas {
+    opacity: 1;
+}
+
+/* when the live shader is active, the static fallback image is hidden */
+body.shader-on .hero__env {
+    opacity: 0 !important;
+}
+
+/* keep the title legible above the living background */
+body.shader-on .hero__title {
+    mix-blend-mode: normal;
+}
+
+body.shader-on .hero__word {
+    text-shadow: 0 0 60px rgba(0, 0, 0, 0.65), 0 0 120px rgba(0, 0, 0, 0.4);
+}
+
+/* =========================================================================
+   AMBIENT AUDIO TOGGLE — bottom-center, minimal equalizer
+   ========================================================================= */
+#audio-toggle {
+    position: fixed;
+    left: 50%;
+    bottom: clamp(1rem, 3.4vh, 1.9rem);
+    transform: translateX(-50%);
+    z-index: 820;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.55rem 0.95rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(10, 10, 10, 0.35);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    color: var(--dim);
+    transition: color 0.4s var(--ease), border-color 0.4s var(--ease),
+        background 0.4s var(--ease);
+}
+
+#audio-toggle:hover {
+    color: var(--off-white);
+    border-color: rgba(120, 234, 255, 0.4);
+}
+
+#audio-toggle.is-on {
+    color: var(--accent);
+    border-color: rgba(120, 234, 255, 0.5);
+    background: rgba(120, 234, 255, 0.06);
+}
+
+.audio-toggle__label {
+    font-family: var(--grotesk);
+    font-size: 0.6rem;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+}
+
+/* equalizer bars */
+.eq {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 12px;
+}
+
+.eq i {
+    width: 2px;
+    height: 3px;
+    background: currentColor;
+    border-radius: 1px;
+    transform-origin: bottom;
+}
+
+#audio-toggle.is-on .eq i {
+    animation: eq 0.9s var(--ease-io) infinite;
+}
+
+#audio-toggle.is-on .eq i:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+#audio-toggle.is-on .eq i:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+#audio-toggle.is-on .eq i:nth-child(4) {
+    animation-delay: 0.45s;
+}
+
+@keyframes eq {
+
+    0%,
+    100% {
+        height: 3px;
+    }
+
+    50% {
+        height: 12px;
+    }
+}
+
+/* =========================================================================
+   DECODE LABELS + MAGNETIC
+   ========================================================================= */
+[data-decode] {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+[data-magnetic] {
+    transition: transform 0.5s var(--ease);
+    will-change: transform;
+}
+
+/* =========================================================================
+   ENTRY OVERLAY — first meaningful interaction gate (also unlocks audio)
+   A cinematic "ENTER" instead of a dead preloader on click-required browsers.
+   ========================================================================= */
+#enter-gate {
+    position: fixed;
+    inset: 0;
+    z-index: 1010;
+    display: grid;
+    place-items: center;
+    background: var(--bg);
+    text-align: center;
+    transition: opacity 1.2s var(--ease), visibility 1.2s var(--ease);
+}
+
+#enter-gate.is-gone {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.gate__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.4rem;
+}
+
+.gate__eyebrow {
+    font-family: var(--grotesk);
+    font-size: 0.62rem;
+    letter-spacing: var(--track);
+    text-transform: uppercase;
+    color: var(--dim);
+}
+
+.gate__title {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(2.5rem, 9vw, 6rem);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+}
+
+.gate__enter {
+    position: relative;
+    margin-top: 0.6rem;
+    width: 116px;
+    height: 116px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    display: grid;
+    place-items: center;
+    font-family: var(--grotesk);
+    font-size: 0.66rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--off-white);
+    transition: border-color 0.5s var(--ease), color 0.5s var(--ease);
+}
+
+.gate__enter::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: 50%;
+    border: 1px solid var(--accent);
+    opacity: 0;
+    transform: scale(1.15);
+    transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+}
+
+.gate__enter:hover {
+    color: var(--accent);
+    border-color: transparent;
+}
+
+.gate__enter:hover::before {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.gate__enter span:last-child {
+    position: absolute;
+    bottom: -1.6rem;
+    font-size: 0.55rem;
+    color: var(--faint);
+    letter-spacing: 0.22em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hero__canvas,
+    #enter-gate {
+        transition: none;
+    }
+}

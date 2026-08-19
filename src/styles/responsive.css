@@ -1,0 +1,242 @@
+/* ==========================================================================
+   NEON ABYSS — responsive.css
+   Recompose (not shrink) for tablet & mobile. Keep the cinema, cut the clutter.
+   ========================================================================== */
+
+/* ------------------------- large tablet / small desktop ---------------- */
+@media (max-width: 1100px) {
+    .topbar__nav {
+        gap: 1.4rem;
+    }
+
+    .edit__body {
+        grid-column: 7 / 13;
+    }
+
+    .edit__aside {
+        grid-column: 2 / 8;
+    }
+}
+
+/* ------------------------------- tablet -------------------------------- */
+@media (max-width: 860px) {
+    :root {
+        --track: 0.28em;
+    }
+
+    /* hide the mid-page nav; keep brand + menu only */
+    .topbar__nav {
+        display: none;
+    }
+
+    /* vertical rail becomes distracting on small screens */
+    #rail {
+        display: none;
+    }
+
+    .tel--tl,
+    .tel--br {
+        display: none;
+    }
+
+    /* HUMAN section: stack image over type */
+    .human {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        gap: 3rem;
+        padding: 14vh var(--gutter);
+    }
+
+    .human__figure {
+        grid-column: 1;
+        height: 60vh;
+        margin-left: 0;
+    }
+
+    .human__type {
+        grid-column: 1;
+    }
+
+    .human__giant {
+        margin-left: -0.1em;
+    }
+
+    /* editorial grid collapses to a simpler flow */
+    .edit__chapter,
+    .edit__head,
+    .edit__body,
+    .edit__aside {
+        grid-column: 1 / -1;
+    }
+
+    .edit__fig--1 {
+        grid-column: 1 / -1;
+    }
+
+    .edit__fig--2 {
+        grid-column: 1 / -1;
+        margin-right: 0;
+    }
+
+    .edit__out,
+    .edit__out--r {
+        margin-left: 0;
+        text-align: left;
+    }
+
+    /* signal labels tighten toward edges */
+    .slab--1 {
+        left: 6%;
+    }
+
+    .slab--2 {
+        right: 6%;
+    }
+
+    .slab--3 {
+        left: 6%;
+    }
+
+    .slab--4 {
+        right: 6%;
+    }
+
+    /* archive preview off (touch has no hover) */
+    .archive__preview {
+        display: none;
+    }
+}
+
+/* ------------------------------- mobile -------------------------------- */
+@media (max-width: 560px) {
+    :root {
+        --gutter: 1.25rem;
+    }
+
+    /* the native cursor returns; hide custom cursor */
+    #cursor {
+        display: none;
+    }
+
+    body {
+        cursor: auto;
+    }
+
+    button {
+        cursor: pointer;
+    }
+
+    a {
+        cursor: pointer;
+    }
+
+    /* hero: keep it huge but recompose the stacked title */
+    .hero__word {
+        font-size: clamp(4rem, 30vw, 9rem);
+    }
+
+    .hero__word--back {
+        transform: none;
+    }
+
+    .hero__word--front {
+        transform: none;
+    }
+
+    .mark--a {
+        top: 16%;
+    }
+
+    .mark--b {
+        top: 22%;
+    }
+
+    .mark--c {
+        display: none;
+    }
+
+    /* trim heavy sticky heights so mobile scroll feels quicker */
+    .descent {
+        min-height: 120svh;
+    }
+
+    .signal {
+        height: 110svh;
+    }
+
+    .machine {
+        height: 120svh;
+    }
+
+    .film {
+        height: 110svh;
+    }
+
+    .abyss {
+        height: 180svh;
+    }
+
+    .descent__head span:last-child {
+        padding-left: 0.6em;
+    }
+
+    .machine__type {
+        left: var(--gutter);
+        right: var(--gutter);
+        bottom: 8vh;
+    }
+
+    .machine__idx {
+        top: 12vh;
+        font-size: 0.55rem;
+    }
+
+    /* gallery: reduce card size, keep horizontal feel */
+    .gallery__intro {
+        width: 78vw;
+    }
+
+    .gitem {
+        width: 68vw;
+    }
+
+    .gitem--wide {
+        width: 82vw;
+    }
+
+    /* archive rows: drop the meta column, stack cleanly */
+    .arow {
+        grid-template-columns: 3rem 1fr;
+    }
+
+    .arow__meta {
+        display: none;
+    }
+
+    .end__foot {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.6rem;
+        text-align: center;
+    }
+}
+
+/* --------------- reduced-motion global dampening ----------------------- */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .hero__env {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .abyss__emerge {
+        opacity: 0.5 !important;
+        transform: translate(-50%, -50%) scale(1) !important;
+    }
+}
